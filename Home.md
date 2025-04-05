@@ -98,7 +98,7 @@ The goal is to automate cleaning of a whiteboard using an embedded device with m
 ---
 
 ## Blockers
-No blockers yet. If sensor mounting turns out to be tricky, I may 3D print brackets.
+No blockers yet.
 
 ---
 
