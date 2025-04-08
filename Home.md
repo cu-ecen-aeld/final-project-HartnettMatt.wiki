@@ -64,7 +64,7 @@ Matt Hartnett is handling all parts of the project.
 
 ## Schedule
 Project schedule is tracked here:
-https://github.com/matt-hartnett/whiteboard-wiper/wiki/Project-Schedule
+https://github.com/HartnettMatt/AdvancedEmbeddedSoftware/wiki/Final-Project-Schedule
 
 ---
 
