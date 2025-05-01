@@ -1,9 +1,9 @@
 # Whiteboard-Wiping Robot
 
 ## Overview
-This project is a small robot that can crawl around a vertical whiteboard and clean it with a whiteboard eraser. It adheres to the surface using magnets and moves using two motors. The goal is to automate wiping down a whiteboard after use. The idea originated from my office mate, Dominic, who always joked that one of the junior engineers should build a whiteboard wiper to save us all some time.
+This project is a small robot that can crawl around a vertical whiteboard and clean it with a cloth. It adheres to the surface using magnets and moves using two motors. The goal is to automate wiping down a whiteboard after use, which could be a fun, practical tool for classrooms or home offices. The idea originated from my office mate, Dominic, who always joked that one of the junior engineers should build a whiteboard wiper to save us all some time.
 
-The robot will use a Raspberry Pi 3 Model B running a custom Buildroot Linux image. It'll control the motors and use distance sensors to detect the edges of the board and avoid falling off. This project blends embedded systems, robotics, and practical applications.
+The robot will use a Raspberry Pi Zero W running a custom Buildroot Linux image. It'll control the motors and use distance sensors to detect the edges of the board and avoid falling off. This project blends embedded systems, robotics, and practical applications.
 
 ---
 
@@ -13,17 +13,19 @@ I'll be using Buildroot to generate a custom embedded Linux image for the Raspbe
 ---
 
 ## Hardware Platform
-- Raspberry Pi 3 Model B
+- Raspberry Pi Zero W
   This board is supported by Buildroot and has Wi-Fi, GPIO access, and low power consumption—perfect for a small robot.
 - DC motors (DFRobot M019)
-- Ultrasonic Distance Sensors
+- IR or ToF Distance Sensors
 - Magnets + lightweight 3D printed frame
 - Battery pack
+- Micro-USB for development
 
 ---
 
 ## Open Source Projects
-- [pigpio library](https://abyz.me.uk/rpi/pigpio/) – for motor and GPIO control
+- [libgpiod library](https://libgpiod.readthedocs.io/en/latest/) – for motor and GPIO control
+- [libdriver HC-SR04 library](https://github.com/libdriver/hcsr04) - for distance sensor module
 - [Buildroot](https://buildroot.org/) – to generate the embedded Linux image
 
 ---
@@ -62,20 +64,17 @@ Matt Hartnett is handling all parts of the project.
 ---
 
 ## Schedule
-Project schedule is tracked here:
-https://github.com/HartnettMatt/AdvancedEmbeddedSoftware/wiki/Final-Project-Schedule
+Project schedule is tracked [here](https://github.com/matt-hartnett/whiteboard-wiper/wiki/Project-Schedule).
 
 ---
 
 ## Sprint Issue
-The issue for Sprint 1 is already created and assigned here:
-https://github.com/HartnettMatt/AdvancedEmbeddedSoftware/issues/1
+There were 3 total sprints, each with their own individual issue. There were additional issues created for non-software aspects of the project, all of which can be found [here](https://github.com/HartnettMatt/AdvancedEmbeddedSoftware/issues?q=is%3Aissue%20state%3Aclosed)
 
 ---
 
 ## README
-A simplified project summary and link to this full proposal can be found in the project README:
-https://github.com/HartnettMatt/AdvancedEmbeddedSoftware/tree/main/final-project/README.md
+A simplified project summary and link to this full proposal can be found in the project [README](https://github.com/HartnettMatt/AdvancedEmbeddedSoftware/tree/main/final-project/README.md).
 
 ---
 
@@ -85,8 +84,8 @@ The goal is to automate cleaning of a whiteboard using an embedded device with m
 ```
                         [ Battery ]
                              |
-                     [ Raspberry Pi ]
-                             |
+                        [ Pi Zero W ]
+                            |
 [ Right Motor ] <--- [ Motor Driver ] ---> [ Left Motor ] 
       |                      |                   |
 [Magnetic Wheel]     [ Distance Sensors ] [Magnetic Wheel]
@@ -102,7 +101,10 @@ No blockers yet.
 ---
 
 ## Definition of Done
-- Robot boots into Buildroot image on Pi
+- Robot boots into Buildroot image on Pi Zero
 - Can move forward/backward and stop at whiteboard edges
 - Successfully wipes a section of the board without falling
 - Code is committed and build system is reproducible
+
+## Demo Video
+The page describing and linking the demo video can be found [here](https://github.com/HartnettMatt/AdvancedEmbeddedSoftware/wiki/Final-Project-Demo-Video).
